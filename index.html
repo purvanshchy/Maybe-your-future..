@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Oracle ✦ Your Future Awaits</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,serif;color:#fff}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#07151a}
+body:before{content:"";position:fixed;inset:0;background:
+linear-gradient(180deg,rgba(2,12,22,.12),rgba(2,9,13,.72)),
+url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=90") center/cover;
+z-index:-3;transform:scale(1.04);animation:drift 14s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.10),transparent 28%),linear-gradient(90deg,rgba(0,0,0,.22),transparent,rgba(0,0,0,.22));z-index:-2}
+@keyframes drift{to{transform:scale(1.09)}}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(circle,rgba(255,255,255,.8) 1px,transparent 1.5px);background-size:73px 71px;opacity:.28;animation:stars 18s linear infinite}
+@keyframes stars{to{background-position:120px 80px}}
+.card{width:min(92%,590px);padding:38px 28px 30px;text-align:center;border:1px solid rgba(255,255,255,.32);border-radius:32px;background:rgba(8,22,25,.43);backdrop-filter:blur(13px);box-shadow:0 25px 80px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.18);position:relative}
+.symbol{font-size:50px;filter:drop-shadow(0 0 15px rgba(255,255,255,.45));animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px)}}
+.kicker{font:700 11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;opacity:.72;margin:9px 0 12px}
+h1{font-size:clamp(31px,7vw,48px);line-height:1.08;margin:0;text-shadow:0 4px 22px #000}
+.divider{width:90px;height:1px;background:rgba(255,255,255,.55);margin:20px auto}
+p{font-size:17px;line-height:1.7;margin:0 auto 24px;max-width:470px;color:rgba(255,255,255,.88)}
+.question{font-size:21px;font-weight:bold;margin-bottom:22px}
+.buttons{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+button{font:700 15px Arial,sans-serif;letter-spacing:.4px;border-radius:999px;padding:15px 25px;cursor:pointer;transition:.25s}
+.yes{border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.94);color:#12342c;box-shadow:0 8px 25px rgba(0,0,0,.2)}
+.no{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.10);color:#fff}
+button:hover{transform:translateY(-3px) scale(1.02)}
+.result{display:none;margin:24px auto 0;padding:17px;border-radius:18px;background:rgba(0,0,0,.22);font-size:16px}
+.quote{font-style:italic;color:rgba(255,255,255,.68);font-size:13px;margin-top:25px}
+.footer{font:10px Arial,sans-serif;opacity:.45;margin-top:18px;letter-spacing:1px}
+.pulse{animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px transparent,0 8px 25px rgba(0,0,0,.2)}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main class="card">
+  <div class="symbol">✦</div>
+  <div class="kicker">The Oracle • A Message Awaits</div>
+  <h1>Your Future Is Calling</h1>
+  <div class="divider"></div>
+  <p>Somewhere between the stars, the forest and the unknown, a message about your future is waiting to be revealed.</p>
+  <div class="question">Do you want to see your future prediction?</div>
+  <div class="buttons">
+    <button class="yes pulse" id="yes">✨ YES — REVEAL IT</button>
+    <button class="no" id="no">🌿 NO — I'LL WAIT</button>
+  </div>
+  <div class="result" id="result"></div>
+  <div class="quote">“The future belongs to those who dare to discover it.”</div>
+  <div class="footer">FICTIONAL ENTERTAINMENT • FOR FUN ✦</div>
+</main>
+<audio id="audio" src="future_prediction_audio.mp3" preload="auto"></audio>
+<script>
+const audio=document.getElementById('audio'), result=document.getElementById('result');
+document.getElementById('yes').onclick=async()=>{
+  result.style.display='block';
+  result.textContent='✦ The universe is revealing your message...';
+  try{await audio.play();}catch(e){result.textContent='✦ Tap again to hear your prediction.';}
+};
+audio.onended=()=>result.textContent='✨ The message has been revealed. What happens next is up to you.';
+document.getElementById('no').onclick=()=>{
+  result.style.display='block';
+  result.textContent='🌿 Thanks for visiting. Some secrets are better left for another day...';
+};
+</script>
+</body>
+</html>
